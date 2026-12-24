@@ -28,8 +28,7 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
 /* the other tab stays laid out at full width, off screen, so its charts size correctly */
 [data-pane][hidden]{display:block!important;position:absolute;left:-300vw;top:0;width:calc(min(1180px,100vw) - 32px);visibility:hidden;height:0;overflow:hidden}
 /* Until the report reports its own height, it scrolls inside a frame as tall as the screen. */
-#kw iframe{width:100%;height:calc(100vh - 64px);min-height:600px;border:0;display:block;background:transparent}
-#kw iframe.fit{min-height:0}
+#kw iframe{width:100%;border:0;display:block;background:transparent}
 .msg{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--ink-2);font-size:14px}
 .foot{color:var(--ink-3);font-size:11.5px;margin:0 2px}
 </style>
@@ -107,13 +106,22 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
     const p = d.data() || {};
     if (p.updatedAt) $('kwSub').textContent = 'Published ' + new Date(p.updatedAt).toLocaleDateString('en-CA', {dateStyle: 'medium'});
     const f = document.createElement('iframe');
-    f.title = 'Keyword rankings'; f.loading = 'eager';
+    f.title = 'Keyword rankings'; f.loading = 'eager'; f.scrolling = 'no';
+    /* The report page can't scroll inside a frame, so the frame is made as tall as the whole report:
+       worked out from its keywords and locations (about 100 px a keyword at desktop width), until the
+       report itself says how tall it is. */
+    const groups = (p.groups || []).length || 1, kws = (p.groups || []).reduce((t, g) => t + ((g && g.keywords) || []).length, 0);
+    const fitH = () => { const w = $('kw').clientWidth || 1100, per = w < 560 ? 150 : w < 820 ? 120 : 100; return Math.round((w < 820 ? 1500 : 1150) + groups * 110 + kws * per); };
+    let measured = false;
+    f.style.height = fitH() + 'px';
+    window.addEventListener('resize', () => { if (!measured) f.style.height = fitH() + 'px'; });
     f.src = CFG.toolUrl + 'index.html?report=' + encodeURIComponent(kwId) + '&bare=1';
     $('kw').innerHTML = ''; $('kw').appendChild(f);
     window.addEventListener('message', e => {
       if (e.origin !== new URL(CFG.toolUrl).origin || !e.data || e.data.t !== 'edge-kwr-h' || e.data.id !== kwId) return;
       const h = Math.max(120, Math.min(20000, Number(e.data.h) || 0));
-      if (Math.abs(h - f.offsetHeight) > 4){ f.classList.add('fit'); f.scrolling = 'no'; f.style.height = h + 'px'; postH(); }
+      measured = true;
+      if (Math.abs(h - f.offsetHeight) > 4){ f.style.height = h + 'px'; postH(); }
     });
     postH();
   })();
