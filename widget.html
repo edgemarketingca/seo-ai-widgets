@@ -117,6 +117,11 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
     window.addEventListener('resize', () => { if (!measured) f.style.height = fitH() + 'px'; });
     f.src = CFG.toolUrl + 'index.html?report=' + encodeURIComponent(kwId) + '&bare=1';
     $('kw').innerHTML = ''; $('kw').appendChild(f);
+    /* Tell the report which part of it is on screen, so "view the search" opens there. */
+    const sendVp = () => { try{ const r = f.getBoundingClientRect(), top = Math.max(0, -r.top), h = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
+      f.contentWindow && f.contentWindow.postMessage({t: 'edge-vp', top: Math.round(top), h: Math.round(h)}, new URL(CFG.toolUrl).origin); }catch(e){} };
+    let vpT = 0; const vpSoon = () => { clearTimeout(vpT); vpT = setTimeout(sendVp, 60); };
+    addEventListener('scroll', vpSoon, {passive: true}); addEventListener('resize', vpSoon); f.addEventListener('load', () => { sendVp(); setTimeout(sendVp, 1500); }); setInterval(sendVp, 2000);
     window.addEventListener('message', e => {
       if (e.origin !== new URL(CFG.toolUrl).origin || !e.data || e.data.t !== 'edge-kwr-h' || e.data.id !== kwId) return;
       const h = Math.max(120, Math.min(20000, Number(e.data.h) || 0));
