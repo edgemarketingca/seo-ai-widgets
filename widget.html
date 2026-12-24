@@ -20,17 +20,30 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 2px -8px}
 .sec-h h2{font-size:17px;font-weight:600;margin:0}
 .sec-h span{font-size:12px;color:var(--ink-3)}
-#kw iframe{width:100%;height:900px;border:0;display:block;background:transparent}
+/* Tabs: one section at a time, each shown in full. */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:#fafafa;padding:10px 16px 0;max-width:1180px;margin:0 auto;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14px var(--ui);color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px 11px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:#e87722}
+#wrap{padding-top:16px}
+/* the other tab stays laid out at full width, off screen, so its charts size correctly */
+[data-pane][hidden]{display:block!important;position:absolute;left:-300vw;top:0;width:calc(min(1180px,100vw) - 32px);visibility:hidden;height:0;overflow:hidden}
+/* Until the report reports its own height, it scrolls inside a frame as tall as the screen. */
+#kw iframe{width:100%;height:calc(100vh - 64px);min-height:600px;border:0;display:block;background:transparent}
+#kw iframe.fit{min-height:0}
 .msg{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--ink-2);font-size:14px}
 .foot{color:var(--ink-3);font-size:11.5px;margin:0 2px}
 </style>
 </head>
 <body>
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="kw" aria-selected="true">Keyword rankings</button>
+  <button type="button" role="tab" data-tab="ai" aria-selected="false">AI Visibility</button>
+</nav>
 <main id="wrap">
-  <div class="sec-h" id="kwH" hidden><h2>Keyword rankings</h2><span id="kwSub"></span></div>
-  <section id="kw"></section>
-  <div class="sec-h" id="aiH" hidden><h2>AI Visibility</h2><span id="aiSub"></span></div>
-  <section id="ai"></section>
+  <div data-pane="kw"><div class="sec-h" id="kwH" hidden><h2>Keyword rankings</h2><span id="kwSub"></span></div>
+  <section id="kw"></section></div>
+  <div data-pane="ai" hidden><div class="sec-h" id="aiH" hidden><h2>AI Visibility</h2><span id="aiSub"></span></div>
+  <section id="ai"></section></div>
   <div class="foot" id="foot"></div>
 </main>
 
@@ -66,6 +79,10 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
   }
   const month = /^\d{4}-\d{2}$/.test(qs.get('m') || '') ? qs.get('m') : (CFG.month || '');
   const $ = id => document.getElementById(id);
+  /* Tabs (?tab=ai opens on AI Visibility) */
+  const show = t => { document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t))); document.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== t; }); setTimeout(() => { lastH = 0; postH(); }, 50); };
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  if (qs.get('tab') === 'ai') setTimeout(() => show('ai'), 0);
   const msg = (el, t) => { el.innerHTML = '<div class="msg"></div>'; el.firstChild.textContent = t; };
   const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 1, 12)).toLocaleDateString('en-CA', {month: 'long', year: 'numeric', timeZone: 'UTC'}); };
 
@@ -90,13 +107,13 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
     const p = d.data() || {};
     if (p.updatedAt) $('kwSub').textContent = 'Published ' + new Date(p.updatedAt).toLocaleDateString('en-CA', {dateStyle: 'medium'});
     const f = document.createElement('iframe');
-    f.title = 'Keyword rankings'; f.loading = 'eager'; f.scrolling = 'no';
+    f.title = 'Keyword rankings'; f.loading = 'eager';
     f.src = CFG.toolUrl + 'index.html?report=' + encodeURIComponent(kwId) + '&bare=1';
     $('kw').innerHTML = ''; $('kw').appendChild(f);
     window.addEventListener('message', e => {
       if (e.origin !== new URL(CFG.toolUrl).origin || !e.data || e.data.t !== 'edge-kwr-h' || e.data.id !== kwId) return;
       const h = Math.max(120, Math.min(20000, Number(e.data.h) || 0));
-      if (Math.abs(h - f.offsetHeight) > 4){ f.style.height = h + 'px'; postH(); }
+      if (Math.abs(h - f.offsetHeight) > 4){ f.classList.add('fit'); f.scrolling = 'no'; f.style.height = h + 'px'; postH(); }
     });
     postH();
   })();
