@@ -102,7 +102,7 @@ html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-we
     let d = null;
     try{ d = await db.collection('publicViews').doc(kwId).get(); }catch(e){}
     $('kwH').hidden = false;
-    if (!d || !d.exists){ msg($('kw'), 'This client’s keyword report isn’t published yet.'); postH(); return; }
+    if (!d || !d.exists){ msg($('kw'), 'This client’s keyword report isn’t published yet.'); if (qs.get('tab') !== 'kw') show('ai'); postH(); return; }
     const p = d.data() || {};
     if (p.updatedAt) $('kwSub').textContent = 'Published ' + new Date(p.updatedAt).toLocaleDateString('en-CA', {dateStyle: 'medium'});
     const f = document.createElement('iframe');

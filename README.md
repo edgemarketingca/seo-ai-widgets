@@ -28,7 +28,7 @@ The widget posts its height to the page around it (`{t: 'edge-widget-h', h}`), s
 | `widget.html` | The combined widget. |
 | `ai-report-month.js` | A copy of the SEO tool's `ai-report2.js` with one addition: `opts.month` picks the report month. |
 | `config.js` | The SEO tool's address, its public Firebase web config, and the default month (`2026-12`). |
-| `clients.json` | Every active client with a published keyword or AI Visibility report. |
+| `clients.json` | Every active client with a published AI Visibility report (60), and their keyword report where they have one. |
 
 ## Clients
 
@@ -60,7 +60,10 @@ The widget posts its height to the page around it (`{t: 'edge-widget-h', h}`), s
 | Genovese Trauma & PTSD Recovery | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=genovese-trauma-and-ptsd-recovery](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=genovese-trauma-and-ptsd-recovery) |
 | Goldridge Industries | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=goldridge-industries](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=goldridge-industries) |
 | Grubb Engineering | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=grubb-engineering](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=grubb-engineering) |
+| Gull Lake Centre | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=gull-lake-centre](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=gull-lake-centre) |
 | HR Pacific | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=hr-pacific](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=hr-pacific) |
+| Integral | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=integral](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=integral) |
+| Jbs Custom Curbing | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=jbs-custom-curbing](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=jbs-custom-curbing) |
 | Jigsaw Learning | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=jigsaw-learning](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=jigsaw-learning) |
 | Kasota East Camp | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=kasota-east-camp](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=kasota-east-camp) |
 | KCB Design & Build | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=kcb-design-and-build](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=kcb-design-and-build) |
@@ -73,12 +76,18 @@ The widget posts its height to the page around it (`{t: 'edge-widget-h', h}`), s
 | Noah Homes | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=noah-homes](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=noah-homes) |
 | Novamen | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=novamen](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=novamen) |
 | Orich | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=orich](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=orich) |
+| PayScore | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=payscore](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=payscore) |
 | Pelican View Estates | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pelican-view-estates](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pelican-view-estates) |
 | Phoenix Construction | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phoenix-construction](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phoenix-construction) |
 | Phypers Defence | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phypers-defence](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phypers-defence) |
 | Phypers Family | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phypers-family](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=phypers-family) |
 | Pitman Concrete | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pitman-concrete](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pitman-concrete) |
+| Pro-Water Conditioning | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pro-water-conditioning](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=pro-water-conditioning) |
+| Protec Pest Control | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=protec-pest-control](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=protec-pest-control) |
 | Rural Crime Watch | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=rural-crime-watch](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=rural-crime-watch) |
+| Solid ICF | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=solid-icf](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=solid-icf) |
+| Strategis | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=strategis](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=strategis) |
+| Sundance Property Management | — | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=sundance-property-management](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=sundance-property-management) |
 | Terra-Sano | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=terra-sano](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=terra-sano) |
 | Vanderwal Ag | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=vanderwal-ag](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=vanderwal-ag) |
 | Vibe Drive Technologies | ✓ | ✓ | [https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=vibe-drive-technologies](https://edgemarketingca.github.io/seo-ai-widgets/widget.html?client=vibe-drive-technologies) |

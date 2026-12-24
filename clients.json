@@ -184,10 +184,31 @@
    "ai": true
   },
   {
+   "name": "Gull Lake Centre",
+   "id": "id-mx4tq2wb-z7ecs",
+   "slug": "gull-lake-centre",
+   "keywords": false,
+   "ai": true
+  },
+  {
    "name": "HR Pacific",
    "id": "id-mtuej5y4-e8d7l",
    "slug": "hr-pacific",
    "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Integral",
+   "id": "id-mx4tq2wb-ho1eh",
+   "slug": "integral",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Jbs Custom Curbing",
+   "id": "id-mx7w9q8v-b8gip",
+   "slug": "jbs-custom-curbing",
+   "keywords": false,
    "ai": true
   },
   {
@@ -275,6 +296,13 @@
    "ai": true
   },
   {
+   "name": "PayScore",
+   "id": "id-mx4zo81x-3kadv",
+   "slug": "payscore",
+   "keywords": false,
+   "ai": true
+  },
+  {
    "name": "Pelican View Estates",
    "id": "id-mtuej5y4-n4scm",
    "slug": "pelican-view-estates",
@@ -310,10 +338,45 @@
    "ai": true
   },
   {
+   "name": "Pro-Water Conditioning",
+   "id": "id-mx4tq2wb-5ktwk",
+   "slug": "pro-water-conditioning",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Protec Pest Control",
+   "id": "id-mx4tq2wb-67fst",
+   "slug": "protec-pest-control",
+   "keywords": false,
+   "ai": true
+  },
+  {
    "name": "Rural Crime Watch",
    "id": "id-mtuej5y4-y63x9",
    "slug": "rural-crime-watch",
    "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Solid ICF",
+   "id": "id-mx4tq2wb-8p1pa",
+   "slug": "solid-icf",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Strategis",
+   "id": "id-mx4tq2wb-zei7i",
+   "slug": "strategis",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Sundance Property Management",
+   "id": "id-mx4tq2wb-0f3my",
+   "slug": "sundance-property-management",
+   "keywords": false,
    "ai": true
   },
   {
