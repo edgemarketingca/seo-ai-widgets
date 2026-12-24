@@ -1,0 +1,362 @@
+{
+ "month": "2026-12",
+ "clients": [
+  {
+   "name": "Advance Construction",
+   "id": "id-mtuej5y0-kstmk",
+   "slug": "advance-construction",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Advocate Law",
+   "id": "id-mtuej5y0-e5cv1",
+   "slug": "advocate-law",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Andrew Russell",
+   "id": "id-mtuej5y3-uyfts",
+   "slug": "andrew-russell",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Appliance Service Centre",
+   "id": "id-mxhzb3o6-us7f2",
+   "slug": "appliance-service-centre",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Ascension Blinds",
+   "id": "id-mx4tq2wb-pvhov",
+   "slug": "ascension-blinds",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Bardown Excavating",
+   "id": "id-mw3wc4yt-yylxr",
+   "slug": "bardown-excavating",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Black Rock Garage",
+   "id": "id-mtuej5y3-06xy9",
+   "slug": "black-rock-garage",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "C.J. Plumbing & Heating",
+   "id": "id-mx4tq2wb-ee93e",
+   "slug": "c-j-plumbing-and-heating",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "CARE Industries",
+   "id": "id-mx4tq2wb-m4002",
+   "slug": "care-industries",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "CBA",
+   "id": "id-mtuej5y3-mpxq3",
+   "slug": "cba",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "CBO",
+   "id": "id-mtuej5y3-hidi4",
+   "slug": "cbo",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Charis Village",
+   "id": "id-mx4tq2wb-0qey7",
+   "slug": "charis-village",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "City Centre Vacuum",
+   "id": "id-mx4tq2wb-o136k",
+   "slug": "city-centre-vacuum",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "Clearline Projects",
+   "id": "id-mw3vkbf2-5tm7s",
+   "slug": "clearline-projects",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Diamond Valley",
+   "id": "id-mtuej5y3-nlgpp",
+   "slug": "diamond-valley",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Drive Defence",
+   "id": "id-mtuej5y3-ff55n",
+   "slug": "drive-defence",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Easyleads",
+   "id": "id-mtuej5y3-v0yx4",
+   "slug": "easyleads",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "EDGE Marketing",
+   "id": "id-mtuej5y3-ncpkh",
+   "slug": "edge-marketing",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Electrogas",
+   "id": "id-mtuej5y3-m91yr",
+   "slug": "electrogas",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "FAA Feeder Association",
+   "id": "id-mx4tq2wb-7yksc",
+   "slug": "faa-feeder-association",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "First Steps Elementary Academy",
+   "id": "id-mtuej5y3-u4be5",
+   "slug": "first-steps-elementary-academy",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "G. Douglas Vallee (LC)",
+   "id": "id-mtuej5y3-dn9n3",
+   "slug": "g-douglas-vallee-lc",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "GEM Silage",
+   "id": "id-mtuej5y3-zj2g5",
+   "slug": "gem-silage",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Genovese Trauma & PTSD Recovery",
+   "id": "id-mvl43ny9-cockh",
+   "slug": "genovese-trauma-and-ptsd-recovery",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Goldridge Industries",
+   "id": "id-mtuej5y3-l7q95",
+   "slug": "goldridge-industries",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Grubb Engineering",
+   "id": "id-mtuej5y3-u854v",
+   "slug": "grubb-engineering",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "HR Pacific",
+   "id": "id-mtuej5y4-e8d7l",
+   "slug": "hr-pacific",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Jigsaw Learning",
+   "id": "id-mtxeory5-804oa",
+   "slug": "jigsaw-learning",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Kasota East Camp",
+   "id": "id-mw3yxfwm-6l9no",
+   "slug": "kasota-east-camp",
+   "keywords": false,
+   "ai": true
+  },
+  {
+   "name": "KCB Design & Build",
+   "id": "id-mtuej5y4-ym0ox",
+   "slug": "kcb-design-and-build",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Legacy Accounting",
+   "id": "id-mtuej5y4-rkb1z",
+   "slug": "legacy-accounting",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Lesher Real Estate",
+   "id": "id-mtuej5y4-xw2bf",
+   "slug": "lesher-real-estate",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Mach Energy",
+   "id": "id-mtuej5y4-vlag0",
+   "slug": "mach-energy",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "McKenzie's Trails West",
+   "id": "id-mtuej5y4-7g23q",
+   "slug": "mckenzie-s-trails-west",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Montare",
+   "id": "id-mtuej5y4-pvo1g",
+   "slug": "montare",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Mountain View Precast",
+   "id": "id-mtuej5y4-fdbcu",
+   "slug": "mountain-view-precast",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Noah Homes",
+   "id": "id-mu30cbp4-nfilb",
+   "slug": "noah-homes",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Novamen",
+   "id": "id-mtuej5y4-65qrk",
+   "slug": "novamen",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Orich",
+   "id": "id-mtuej5y4-u7b4w",
+   "slug": "orich",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Pelican View Estates",
+   "id": "id-mtuej5y4-n4scm",
+   "slug": "pelican-view-estates",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Phoenix Construction",
+   "id": "id-mtuej5y4-jjstd",
+   "slug": "phoenix-construction",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Phypers Defence",
+   "id": "id-mx4tq2wb-ccopn",
+   "slug": "phypers-defence",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Phypers Family",
+   "id": "id-mtuej5y4-pvtlf",
+   "slug": "phypers-family",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Pitman Concrete",
+   "id": "id-mtuej5y4-276p7",
+   "slug": "pitman-concrete",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Rural Crime Watch",
+   "id": "id-mtuej5y4-y63x9",
+   "slug": "rural-crime-watch",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Terra-Sano",
+   "id": "id-mtuej5y4-dt334",
+   "slug": "terra-sano",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Vanderwal Ag",
+   "id": "id-mtuej5y4-bhzh9",
+   "slug": "vanderwal-ag",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Vibe Drive Technologies",
+   "id": "id-mtuej5y4-ag0d6",
+   "slug": "vibe-drive-technologies",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Wayco Environmental",
+   "id": "id-mtuej5y4-9hlz3",
+   "slug": "wayco-environmental",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Westwood Estates",
+   "id": "id-mtuej5y4-fr72z",
+   "slug": "westwood-estates",
+   "keywords": true,
+   "ai": true
+  },
+  {
+   "name": "Window Masters",
+   "id": "id-mtuej5y4-6n8sk",
+   "slug": "window-masters",
+   "keywords": true,
+   "ai": true
+  }
+ ]
+}

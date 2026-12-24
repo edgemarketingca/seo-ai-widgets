@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<meta name="robots" content="noindex"/>
+<title>SEO + AI Visibility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* Same palette as the SEO tool and its reports. */
+:root{
+  --ink:#1b222a; --ink-2:#57646f; --ink-3:#8b98a3; --line:#e4e9ed;
+  --ui:"Geist","Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+html,body{margin:0;background:#fafafa;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;}
+#wrap{max-width:1180px;margin:0 auto;padding:20px 16px 28px;display:grid;gap:22px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 2px -8px}
+.sec-h h2{font-size:17px;font-weight:600;margin:0}
+.sec-h span{font-size:12px;color:var(--ink-3)}
+#kw iframe{width:100%;height:900px;border:0;display:block;background:transparent}
+.msg{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--ink-2);font-size:14px}
+.foot{color:var(--ink-3);font-size:11.5px;margin:0 2px}
+</style>
+</head>
+<body>
+<main id="wrap">
+  <div class="sec-h" id="kwH" hidden><h2>Keyword rankings</h2><span id="kwSub"></span></div>
+  <section id="kw"></section>
+  <div class="sec-h" id="aiH" hidden><h2>AI Visibility</h2><span id="aiSub"></span></div>
+  <section id="ai"></section>
+  <div class="foot" id="foot"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<!-- The SEO tool's own AI Visibility code, so the widgets are the same ones the tool draws. -->
+<script src="https://seo.edgemarketing.ca/ai-visibility.js"></script>
+<script src="ai-report-month.js?v=20261224"></script>
+<script src="config.js?v=20261224"></script>
+<script>
+/* ==========================================================================
+   COMBINED SEO + AI VISIBILITY WIDGET
+   ?client=<name from clients.json>  or  ?c=<client id from the SEO tool>
+   (optional &m=YYYY-MM for another AI Visibility month)
+
+   Everything is read live, every time the widget opens:
+     Keyword rankings  the client's published keyword report from the SEO tool
+                       (publicViews/kwreport-<id>), shown exactly as its shared
+                       link shows it.
+     AI Visibility     the client's published AI report (publicViews/aireport-<id>)
+                       with the same widgets, in the same order, as their report,
+                       for the chosen month (December 2026 by default), with the
+                       live numbers from the EDGE AI Visibility tracker.
+   Republishing in the SEO tool updates this widget; nothing here needs a redeploy.
+   ========================================================================== */
+(async function(){
+  'use strict';
+  const CFG = window.EDGE_WIDGET || {};
+  const qs = new URLSearchParams(location.search);
+  let cid = qs.get('c') || '';
+  if (!cid && qs.get('client')){
+    try{ const list = (await (await fetch('clients.json', {cache: 'no-cache'})).json()).clients || []; const hit = list.find(x => x.slug === qs.get('client')); if (hit){ cid = hit.id; document.title = hit.name + ' · SEO + AI Visibility'; } }catch(e){}
+  }
+  const month = /^\d{4}-\d{2}$/.test(qs.get('m') || '') ? qs.get('m') : (CFG.month || '');
+  const $ = id => document.getElementById(id);
+  const msg = (el, t) => { el.innerHTML = '<div class="msg"></div>'; el.firstChild.textContent = t; };
+  const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m - 1, 1, 12)).toLocaleDateString('en-CA', {month: 'long', year: 'numeric', timeZone: 'UTC'}); };
+
+  /* Tell a page that embeds this widget (AgencyAnalytics, a website) how tall it is. */
+  let lastH = 0;
+  const postH = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (Math.abs(h - lastH) > 4){ lastH = h; try{ parent !== window && parent.postMessage({t: 'edge-widget-h', c: cid, h}, '*'); }catch(e){} } };
+  if (window.ResizeObserver) new ResizeObserver(postH).observe(document.body);
+
+  if (!/^[\w-]+$/.test(cid)){ msg($('kw'), 'This widget link is missing its client id.'); return; }
+
+  let db = null;
+  try{ firebase.initializeApp(CFG.firebase); db = firebase.firestore(); }catch(e){ db = null; }
+  if (!db){ msg($('kw'), 'This widget needs an internet connection to load.'); return; }
+
+  /* ---------- Keyword rankings: the tool's public keyword report, as is ---------- */
+  (async () => {
+    const kwId = 'kwreport-' + cid;
+    let d = null;
+    try{ d = await db.collection('publicViews').doc(kwId).get(); }catch(e){}
+    $('kwH').hidden = false;
+    if (!d || !d.exists){ msg($('kw'), 'This client’s keyword report isn’t published yet.'); postH(); return; }
+    const p = d.data() || {};
+    if (p.updatedAt) $('kwSub').textContent = 'Published ' + new Date(p.updatedAt).toLocaleDateString('en-CA', {dateStyle: 'medium'});
+    const f = document.createElement('iframe');
+    f.title = 'Keyword rankings'; f.loading = 'eager'; f.scrolling = 'no';
+    f.src = CFG.toolUrl + 'index.html?report=' + encodeURIComponent(kwId) + '&bare=1';
+    $('kw').innerHTML = ''; $('kw').appendChild(f);
+    window.addEventListener('message', e => {
+      if (e.origin !== new URL(CFG.toolUrl).origin || !e.data || e.data.t !== 'edge-kwr-h' || e.data.id !== kwId) return;
+      const h = Math.max(120, Math.min(20000, Number(e.data.h) || 0));
+      if (Math.abs(h - f.offsetHeight) > 4){ f.style.height = h + 'px'; postH(); }
+    });
+    postH();
+  })();
+
+  /* ---------- AI Visibility: the client's AI report widgets, for the chosen month ---------- */
+  (async () => {
+    const AIV = window.AIVis, root = $('ai');
+    if (!AIV || !window.AIReport2){ msg(root, 'The AI Visibility widgets couldn’t load.'); return; }
+    const aiId = 'aireport-' + cid;
+    let d = null;
+    try{ d = await db.collection('publicViews').doc(aiId).get(); }catch(e){}
+    $('aiH').hidden = false;
+    if (month) $('aiSub').textContent = monthLabel(month) + (month === new Date().toISOString().slice(0, 7) ? ' · month to date, compared with the month before' : ' · compared with the month before');
+    if (!d || !d.exists){ msg(root, 'This client’s AI Visibility report isn’t published yet.'); postH(); return; }
+    const view = d.data() || {};
+    if (view.type !== 'aireport' || !view.feedUrl || !view.token || !/^https:\/\/script\.google(usercontent)?\.com\//.test(String(view.feedUrl))){ msg(root, 'This client’s AI Visibility report isn’t set up yet.'); postH(); return; }
+    let feed = null;
+    const draw = () => {
+      window.AIReport2.render(root, feed, {title: view.title, layout: view.layout || null, month,
+        foot: 'Data as of ' + new Date(feed.generatedAt || Date.now()).toLocaleString('en-CA', {dateStyle: 'medium', timeStyle: 'short'}) + ' · Updates automatically'});
+      postH();
+    };
+    /* The tracker can take 30+ seconds: draw the copy stored with the report first. */
+    try{ if (view.snap){ feed = JSON.parse(view.snap); draw(); } }catch(e){ feed = null; }
+    if (!feed) AIV.renderMessage(root, 'Loading', 'Fetching the latest AI visibility data…');
+    try{
+      const live = await AIV.apiGet(view.feedUrl, {action: 'feed', domain: view.domain, t: view.token});
+      if (!feed || AIV.feedSig(live) !== AIV.feedSig(feed)){ feed = live; draw(); }
+    }catch(err){ if (!feed) msg(root, 'The AI Visibility numbers couldn’t load right now.'); }
+    $('foot').textContent = 'EDGE Marketing · SEO and AI Visibility';
+    postH();
+  })();
+})();
+</script>
+</body>
+</html>
